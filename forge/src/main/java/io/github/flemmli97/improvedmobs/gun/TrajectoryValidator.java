@@ -1,6 +1,6 @@
 package io.github.flemmli97.improvedmobs.gun;
 
-import io.github.flemmli97.improvedmobs.config.GunMobConfig;
+import io.github.flemmli97.improvedmobs.forge.config.GunMobConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;

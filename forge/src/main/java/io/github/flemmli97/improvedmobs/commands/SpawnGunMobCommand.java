@@ -73,8 +73,10 @@ public class SpawnGunMobCommand {
                 }
             }
 
+            final int finalSpawned = spawned;
+            final String finalMobType = mobType;
             source.sendSuccess(() -> Component.literal(
-                    "Spawned " + spawned + " gun-wielding " + mobType + "(s) at " +
+                    "Spawned " + finalSpawned + " gun-wielding " + finalMobType + "(s) at " +
                             String.format("%.1f, %.1f, %.1f", spawnPos.x, spawnPos.y, spawnPos.z)
             ), true);
 

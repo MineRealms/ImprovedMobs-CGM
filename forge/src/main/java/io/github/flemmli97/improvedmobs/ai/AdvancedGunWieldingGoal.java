@@ -1,6 +1,6 @@
 package io.github.flemmli97.improvedmobs.ai;
 
-import io.github.flemmli97.improvedmobs.config.GunMobConfig;
+import io.github.flemmli97.improvedmobs.forge.config.GunMobConfig;
 import io.github.flemmli97.improvedmobs.gun.MobGunHandler;
 import io.github.flemmli97.improvedmobs.gun.TrajectoryValidator;
 import net.minecraft.world.entity.LivingEntity;

@@ -57,7 +57,7 @@ public class MobGunData {
     private long calculateReloadCooldown(float difficulty) {
         try {
             // Try to use config values
-            return io.github.flemmli97.improvedmobs.config.GunMobConfig.getReloadTimeTicks(difficulty);
+            return io.github.flemmli97.improvedmobs.forge.config.GunMobConfig.getReloadTimeTicks(difficulty);
         } catch (Exception e) {
             // Fallback to default values if config not loaded
             difficulty = Math.max(0, Math.min(250, difficulty));

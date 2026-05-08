@@ -3,7 +3,6 @@ package io.github.flemmli97.improvedmobs.gun.compat;
 import io.github.flemmli97.improvedmobs.ImprovedMobs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.ModList;
 
 import java.lang.reflect.Method;
 
@@ -34,12 +33,13 @@ public class CGMCompat {
     /**
      * Initialize CGM compatibility.
      * Call this during mod setup.
+     * @param modChecker Function to check if mod is loaded
      */
-    public static void initialize() {
+    public static void initialize(java.util.function.Predicate<String> modChecker) {
         if (INITIALIZED) return;
         INITIALIZED = true;
 
-        CGM_LOADED = ModList.get().isLoaded("cgm");
+        CGM_LOADED = modChecker.test("cgm");
 
         if (!CGM_LOADED) {
             ImprovedMobs.logger.info("CGM not found, gun-wielding mobs feature will be disabled");
@@ -118,13 +118,34 @@ public class CGMCompat {
         if (!isLoaded()) return false;
 
         try {
+            // Get gun properties
             Object gunProperties = getGunProperties(gunStack);
-            if (gunProperties == null) return false;
+            if (gunProperties == null) {
+                ImprovedMobs.logger.error("Gun properties is null for stack: " + gunStack);
+                return false;
+            }
 
+            // Get gun item and verify it's the correct type
             Object gunItem = gunStack.getItem();
+            if (gunItem == null) {
+                ImprovedMobs.logger.error("Gun item is null for stack: " + gunStack);
+                return false;
+            }
+
+            // Verify the item is actually a GunItem
+            if (!gunItemClass.isInstance(gunItem)) {
+                ImprovedMobs.logger.error("Item is not a GunItem: " + gunItem.getClass().getName());
+                return false;
+            }
+
+            ImprovedMobs.logger.info("Firing gun for mob: " + shooter.getName().getString() +
+                ", gun: " + gunItem.getClass().getName() +
+                ", properties: " + gunProperties.getClass().getName());
+
+            // Invoke the method - gunItem and gunProperties are already the correct types
             return (boolean) fireMobGunMethod.invoke(null, shooter, gunStack, gunItem, gunProperties);
         } catch (Exception e) {
-            ImprovedMobs.logger.error("Error firing mob gun: " + e.getMessage());
+            ImprovedMobs.logger.error("Error firing mob gun", e);
             return false;
         }
     }

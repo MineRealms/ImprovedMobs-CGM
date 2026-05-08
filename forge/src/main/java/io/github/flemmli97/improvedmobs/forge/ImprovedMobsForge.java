@@ -71,7 +71,7 @@ public class ImprovedMobsForge {
 
         // Initialize CGM compatibility layer
         try {
-            io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.initialize();
+            io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.initialize(modId -> ModList.get().isLoaded(modId));
         } catch (Exception e) {
             ImprovedMobs.logger.error("Failed to initialize CGM compatibility: " + e.getMessage());
         }

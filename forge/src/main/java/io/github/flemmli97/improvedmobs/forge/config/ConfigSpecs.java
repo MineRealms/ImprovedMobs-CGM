@@ -281,7 +281,7 @@ public class ConfigSpecs {
             builder.pop();
 
             // Initialize gun mob config
-            io.github.flemmli97.improvedmobs.config.GunMobConfig.init(builder);
+            GunMobConfig.init(builder);
         }
     }
 

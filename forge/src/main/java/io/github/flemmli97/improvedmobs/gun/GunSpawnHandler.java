@@ -2,7 +2,7 @@ package io.github.flemmli97.improvedmobs.gun;
 
 import io.github.flemmli97.improvedmobs.ai.AdvancedGunWieldingGoal;
 import io.github.flemmli97.improvedmobs.ai.GunWieldingGoal;
-import io.github.flemmli97.improvedmobs.config.GunMobConfig;
+import io.github.flemmli97.improvedmobs.forge.config.GunMobConfig;
 import io.github.flemmli97.improvedmobs.difficulty.DifficultyData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -98,9 +98,11 @@ public class GunSpawnHandler {
     private static float getDifficultyForMob(LivingEntity mob) {
         try {
             // Try to get difficulty from ImprovedMobs
-            DifficultyData difficultyData = DifficultyData.get(mob.level());
-            if (difficultyData != null) {
-                return difficultyData.getDifficultyAt(mob.blockPosition());
+            if (mob.level().getServer() != null) {
+                DifficultyData difficultyData = DifficultyData.get(mob.level().getServer());
+                if (difficultyData != null) {
+                    return difficultyData.getDifficulty();
+                }
             }
         } catch (Exception e) {
             // Fallback to default difficulty

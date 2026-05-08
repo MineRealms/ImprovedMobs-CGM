@@ -26,9 +26,6 @@ import java.util.Collection;
 public class IMCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        // Register gun mob command
-        SpawnGunMobCommand.register(dispatcher);
-
         dispatcher.register(Commands.literal("improvedmobs")
                 .executes(IMCommand::getDifficulty)
                 .then(Commands.literal("reloadJson").requires(src -> src.hasPermission(2)).executes(IMCommand::reloadJson))

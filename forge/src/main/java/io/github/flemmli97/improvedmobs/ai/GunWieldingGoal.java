@@ -1,6 +1,6 @@
 package io.github.flemmli97.improvedmobs.ai;
 
-import io.github.flemmli97.improvedmobs.config.GunMobConfig;
+import io.github.flemmli97.improvedmobs.forge.config.GunMobConfig;
 import io.github.flemmli97.improvedmobs.gun.GunRegistry;
 import io.github.flemmli97.improvedmobs.gun.MobGunData;
 import io.github.flemmli97.improvedmobs.gun.MobGunHandler;

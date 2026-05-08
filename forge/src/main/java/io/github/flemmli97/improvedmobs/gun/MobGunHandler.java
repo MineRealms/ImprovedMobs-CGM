@@ -3,6 +3,7 @@ package io.github.flemmli97.improvedmobs.gun;
 import io.github.flemmli97.improvedmobs.gun.compat.CGMCompat;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -37,8 +38,10 @@ public class MobGunHandler {
             return false;
         }
 
-        // Make mob look at target
-        mob.getLookControl().setLookAt(target, 30.0f, 30.0f);
+        // Make mob look at target (only if mob is a Mob instance)
+        if (mob instanceof Mob mobEntity) {
+            mobEntity.getLookControl().setLookAt(target, 30.0f, 30.0f);
+        }
 
         // Fire using CGM compat layer
         boolean success = CGMCompat.fireMobGun(mob, gunStack);

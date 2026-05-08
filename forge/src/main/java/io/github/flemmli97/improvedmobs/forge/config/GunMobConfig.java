@@ -1,4 +1,4 @@
-package io.github.flemmli97.improvedmobs.config;
+package io.github.flemmli97.improvedmobs.forge.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
