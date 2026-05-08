@@ -69,10 +69,19 @@ public class ImprovedMobsForge {
         }
         MinecraftForge.EVENT_BUS.register(new DifficultyHandler());
 
-        // Initialize gun registry for gun-wielding mobs
+        // Initialize CGM compatibility layer
+        try {
+            io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.initialize();
+        } catch (Exception e) {
+            ImprovedMobs.logger.error("Failed to initialize CGM compatibility: " + e.getMessage());
+        }
+
+        // Initialize gun registry (only if CGM is loaded)
         try {
             io.github.flemmli97.improvedmobs.gun.GunRegistry.initialize();
-            ImprovedMobs.logger.info("Gun-wielding mobs feature initialized");
+            if (io.github.flemmli97.improvedmobs.gun.GunRegistry.isAvailable()) {
+                ImprovedMobs.logger.info("Gun-wielding mobs feature initialized successfully");
+            }
         } catch (Exception e) {
             ImprovedMobs.logger.error("Failed to initialize gun-wielding mobs: " + e.getMessage());
         }

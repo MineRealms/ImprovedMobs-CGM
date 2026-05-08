@@ -1,6 +1,5 @@
 package io.github.flemmli97.improvedmobs.ai;
 
-import com.mrcrayfish.guns.common.Gun;
 import io.github.flemmli97.improvedmobs.config.GunMobConfig;
 import io.github.flemmli97.improvedmobs.gun.GunRegistry;
 import io.github.flemmli97.improvedmobs.gun.MobGunData;
@@ -42,7 +41,7 @@ public class GunWieldingGoal extends Goal {
         // Initialize range from gun
         ItemStack gunStack = mob.getMainHandItem();
         if (GunRegistry.isGun(gunStack)) {
-            Gun gun = MobGunHandler.getGunProperties(gunStack);
+            Object gun = MobGunHandler.getGunProperties(gunStack);
             if (gun != null) {
                 this.maxRange = MobGunHandler.getGunRange(gun);
                 float rangeMultiplier = GunMobConfig.zombieOptimalRangeMultiplier.get().floatValue();
@@ -171,11 +170,16 @@ public class GunWieldingGoal extends Goal {
                 this.fireGun(target, gunStack);
 
                 // Set cooldown based on gun fire rate and difficulty
-                Gun gun = MobGunHandler.getGunProperties(gunStack);
+                Object gun = MobGunHandler.getGunProperties(gunStack);
                 if (gun != null) {
-                    int baseRate = gun.getGeneral().getRate();
-                    float fireRateMultiplier = GunMobConfig.getFireRateMultiplier(this.difficulty);
-                    this.attackCooldown = (int) (baseRate / fireRateMultiplier);
+                    // Use reflection to get fire rate
+                    try {
+                        int baseRate = io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.getMagazineSize(gun);
+                        float fireRateMultiplier = GunMobConfig.getFireRateMultiplier(this.difficulty);
+                        this.attackCooldown = (int) (baseRate / fireRateMultiplier);
+                    } catch (Exception e) {
+                        this.attackCooldown = 20; // Default 1 second
+                    }
                 }
             }
         }

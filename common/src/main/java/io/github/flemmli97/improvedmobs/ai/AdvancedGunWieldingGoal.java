@@ -1,6 +1,5 @@
 package io.github.flemmli97.improvedmobs.ai;
 
-import com.mrcrayfish.guns.common.Gun;
 import io.github.flemmli97.improvedmobs.config.GunMobConfig;
 import io.github.flemmli97.improvedmobs.gun.MobGunHandler;
 import io.github.flemmli97.improvedmobs.gun.TrajectoryValidator;
@@ -45,13 +44,13 @@ public class AdvancedGunWieldingGoal extends GunWieldingGoal {
      * Calculate aim point with predictive leading for moving targets.
      */
     protected Vec3 calculatePredictiveAimPoint(LivingEntity target, ItemStack gunStack) {
-        Gun gun = MobGunHandler.getGunProperties(gunStack);
+        Object gun = MobGunHandler.getGunProperties(gunStack);
         if (gun == null) {
             return target.position().add(0, target.getEyeHeight() * 0.8, 0);
         }
 
-        // Get bullet speed
-        double bulletSpeed = gun.getProjectile().getSpeed();
+        // Get bullet speed using compat layer
+        double bulletSpeed = io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.getBulletSpeed(gun);
 
         // Calculate lead
         Vec3 predictedPos = TrajectoryValidator.calculateLead(this.mob, target, bulletSpeed);
@@ -83,9 +82,9 @@ public class AdvancedGunWieldingGoal extends GunWieldingGoal {
             // If target is moving, check if we can predict their path
             if (targetSpeed > 0.05) {
                 // Calculate predicted position
-                Gun gun = MobGunHandler.getGunProperties(gunStack);
+                Object gun = MobGunHandler.getGunProperties(gunStack);
                 if (gun != null) {
-                    double bulletSpeed = gun.getProjectile().getSpeed();
+                    double bulletSpeed = io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.getBulletSpeed(gun);
                     Vec3 predictedPos = TrajectoryValidator.calculateLead(this.mob, target, bulletSpeed);
 
                     // Check if predicted position is still in range

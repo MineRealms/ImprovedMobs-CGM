@@ -37,6 +37,11 @@ public class GunSpawnHandler {
             return;
         }
 
+        // Check if CGM is loaded
+        if (!GunRegistry.isAvailable()) {
+            return;
+        }
+
         if (!(event.getEntity() instanceof Mob mob)) {
             return;
         }

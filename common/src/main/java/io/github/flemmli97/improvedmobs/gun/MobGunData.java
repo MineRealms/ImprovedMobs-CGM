@@ -1,7 +1,5 @@
 package io.github.flemmli97.improvedmobs.gun;
 
-import com.mrcrayfish.guns.common.Gun;
-import com.mrcrayfish.guns.item.GunItem;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -40,11 +38,11 @@ public class MobGunData {
         this.isReloading = false;
         this.lastReloadTime = 0;
 
-        // Get magazine size from gun
-        if (gunStack.getItem() instanceof GunItem gunItem) {
-            Gun gun = gunItem.getModifiedGun(gunStack);
+        // Get magazine size from gun using compat layer
+        if (io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.isGun(gunStack)) {
+            Object gun = io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.getGunProperties(gunStack);
             if (gun != null) {
-                this.magazineSize = gun.getGeneral().getMaxAmmo();
+                this.magazineSize = io.github.flemmli97.improvedmobs.gun.compat.CGMCompat.getMagazineSize(gun);
             }
         }
 

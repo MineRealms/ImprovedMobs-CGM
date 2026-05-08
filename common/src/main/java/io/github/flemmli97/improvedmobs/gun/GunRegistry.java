@@ -1,11 +1,9 @@
 package io.github.flemmli97.improvedmobs.gun;
 
-import com.mrcrayfish.guns.item.GunItem;
+import io.github.flemmli97.improvedmobs.gun.compat.CGMCompat;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Skeleton;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -16,6 +14,7 @@ import java.util.List;
 /**
  * Registry for managing which guns can be equipped by which mob types.
  * Categorizes guns from CGM and AdditionalGuns into appropriate weapon classes.
+ * Uses soft dependency - only loads if CGM is present.
  */
 public class GunRegistry {
 
@@ -33,9 +32,15 @@ public class GunRegistry {
     /**
      * Initialize the gun registry by scanning registered items.
      * Should be called during mod initialization.
+     * Only initializes if CGM is loaded.
      */
     public static void initialize() {
         if (initialized) return;
+
+        // Check if CGM is loaded
+        if (!CGMCompat.isLoaded()) {
+            return; // Silently skip if CGM not present
+        }
 
         // CGM Pistols and SMGs (for zombies)
         ZOMBIE_GUNS.add(new ResourceLocation("cgm", "pistol"));
@@ -107,6 +112,13 @@ public class GunRegistry {
     }
 
     /**
+     * Check if gun system is available (CGM loaded and initialized).
+     */
+    public static boolean isAvailable() {
+        return CGMCompat.isLoaded() && initialized;
+    }
+
+    /**
      * Get a random gun appropriate for the given mob type.
      *
      * @param mobType The entity type of the mob
@@ -114,6 +126,8 @@ public class GunRegistry {
      * @return ItemStack containing a gun, or empty if no suitable gun found
      */
     public static ItemStack getRandomGun(EntityType<?> mobType, RandomSource random) {
+        if (!isAvailable()) return ItemStack.EMPTY;
+
         List<ResourceLocation> availableGuns = getGunsForMobType(mobType);
 
         if (availableGuns.isEmpty()) {
@@ -131,7 +145,7 @@ public class GunRegistry {
 
             // Try to get the item from registry
             Item item = ForgeRegistries.ITEMS.getValue(gunId);
-            if (item != null && item instanceof GunItem) {
+            if (item != null && CGMCompat.isGun(new ItemStack(item))) {
                 ItemStack stack = new ItemStack(item);
                 // Set infinite ammo flag for mobs
                 stack.getOrCreateTag().putBoolean("IgnoreAmmo", true);
@@ -160,7 +174,8 @@ public class GunRegistry {
      * Check if an item is a valid gun.
      */
     public static boolean isGun(ItemStack stack) {
-        return !stack.isEmpty() && stack.getItem() instanceof GunItem;
+        if (!isAvailable()) return false;
+        return CGMCompat.isGun(stack);
     }
 
     /**
