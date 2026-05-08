@@ -8,6 +8,8 @@ import io.github.flemmli97.improvedmobs.forge.capability.CapabilityProvider;
 import io.github.flemmli97.improvedmobs.forge.client.ClientEventHandler;
 import io.github.flemmli97.improvedmobs.forge.config.ConfigLoader;
 import io.github.flemmli97.improvedmobs.forge.config.ConfigSpecs;
+import io.github.flemmli97.improvedmobs.forge.esm.ESMHandler;
+import io.github.flemmli97.improvedmobs.forge.esm.config.ESMConfig;
 import io.github.flemmli97.improvedmobs.forge.events.DifficultyHandler;
 import io.github.flemmli97.improvedmobs.forge.events.EventHandler;
 import io.github.flemmli97.improvedmobs.forge.integration.difficulty.ScalingHealthDifficulty;
@@ -40,6 +42,7 @@ public class ImprovedMobsForge {
             file.mkdir();
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ConfigSpecs.clientSpec, "improvedmobs/client.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ConfigSpecs.commonSpec, "improvedmobs/common.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ESMConfig.COMMON_SPEC, "improvedmobs/esm.toml");
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(ImprovedMobsForge::setup);
         modBus.addListener(ImprovedMobsForge::conf);
@@ -47,6 +50,9 @@ public class ImprovedMobsForge {
         if (FMLEnvironment.dist == Dist.CLIENT)
             ClientEventHandler.setup();
         MinecraftForge.EVENT_BUS.register(new EventHandler());
+
+        ESMHandler.init();
+        MinecraftForge.EVENT_BUS.register(new ESMHandler());
 
         DifficultyFetcher.register();
         if (ModList.get().isLoaded("scalinghealth"))
@@ -62,6 +68,14 @@ public class ImprovedMobsForge {
             ImprovedMobs.logger.error(e.getMessage());
         }
         MinecraftForge.EVENT_BUS.register(new DifficultyHandler());
+
+        // Initialize gun registry for gun-wielding mobs
+        try {
+            io.github.flemmli97.improvedmobs.gun.GunRegistry.initialize();
+            ImprovedMobs.logger.info("Gun-wielding mobs feature initialized");
+        } catch (Exception e) {
+            ImprovedMobs.logger.error("Failed to initialize gun-wielding mobs: " + e.getMessage());
+        }
     }
 
     static void conf(ModConfigEvent event) {

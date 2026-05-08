@@ -279,6 +279,9 @@ public class ConfigSpecs {
             this.explosionIncrease = builder.comment("Explosion Damage will be multiplied by 1 + difficulty*0.003*x. Set to 0 to disable").defineInRange("Explosion Damage Increase", Config.CommonConfig.explosionIncrease, 0, Double.MAX_VALUE);
             this.explosionMax = builder.comment("Explosion damage will be multiplied by maximum of this").defineInRange("Max Explosion Damage", Config.CommonConfig.explosionMax, 0, Double.MAX_VALUE);
             builder.pop();
+
+            // Initialize gun mob config
+            io.github.flemmli97.improvedmobs.config.GunMobConfig.init(builder);
         }
     }
 
